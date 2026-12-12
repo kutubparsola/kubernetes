@@ -16,3 +16,4 @@ spec: # specification
 # 3. kubectl exec -it pods/<podname> -n nginx -- bash <remember to give space between dash and bash >( allows to open an interactive shell for the pod )
 #4.kubectl get pod -n nginx -o wide(describe the pod widely)
 #5. kubectl describe pod/podname -n nginx (descripe the pod)
+#6. kubectl apply -f <filename> (to apply any configs)

@@ -1,0 +1,25 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+    name: deployment-pod
+    namespace: nginx
+spec:
+    replicas: 2
+    selector:
+        matchLabels:
+            app: nginx
+    template:
+        metadata:
+            labels:
+                app: nginx
+        spec:
+            conatiners:
+                - name: nginx
+                  image: nginx:latest
+                  ports:
+                      - containerPort: 80
+
+#replicaSet and deployment works same the only difference is that deployment provide rollout too instead of just scaling the pods
+
+# 1. kubectl set image -n nginx deployment/nginx-deployment(dep-name) nginx=nginx:1.27.2 (to change the image of the image of the nginx within the nginx pod)
+#2. kubectl scale deployment/nginx-deployment -n nginx --replicas=1(to scale in/out from the cmdline itself)
