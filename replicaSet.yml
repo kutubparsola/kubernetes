@@ -1,0 +1,22 @@
+kind: replicaSet
+apiVersion: apps/v1
+metadata:
+    name: replica-pod
+    namespace: nginx
+spec:
+    replicas: 2
+    selector:
+        matchLabels:
+            app: nginx
+    template:
+        metadata:
+            labels:
+                app: nginx
+        spec:
+            conatiners:
+                - name: nginx
+                  image: nginx:latest
+                  ports:
+                      - containerPort: 80
+
+#replicaSet and deployment works same the only difference is that deployment provide rollout too instead of just scaling the pods
