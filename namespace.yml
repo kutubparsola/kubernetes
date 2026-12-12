@@ -1,0 +1,8 @@
+kind: Namespace
+apiVersion: v1
+metadata:
+    name: nginx
+
+# this creates a namespace for the nodes
+# kubectl get ns (to see namespaces)
+#kubectl delete namespace <ns-name>
