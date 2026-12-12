@@ -1,0 +1,16 @@
+kind: Pod #always start with cap letter
+apiVersion: v1
+metadata: # block for the pod
+  name: nginx-pod #no caps letter allowed
+  namespace: nginx
+spec: # specification
+  containers: #can contain multiple containers
+    - name: nginx # container name
+      image: nginx:latest # image fetch from dockerhub
+      ports:
+        containerPort: 80
+
+# cmds to keep in mind
+# 1. kubectl get pods -n nginx
+# 2. kubectl delete pod -f <filename> OR kubectl delete pod <pod name>
+# 3. kubectl exec -it pods/<podname> -n nginx -- bash <remember to give space between dash and bash >( allows to open an interactive shell for the pod )
