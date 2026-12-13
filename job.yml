@@ -1,0 +1,20 @@
+kind: Job #used when you want a work to be done once and end example taking backup
+apiVersion: batch/v1 # remember to put different api version
+metadata:
+  name: job-pod
+  namespace: nginx
+spec:
+  completion: 1 # ask whether to complete it in one round or multiple rounds?
+  parallelism: 1 # ask whether the work specified done by a single pod or multiple pods do that work?
+  template:
+    name: demojob-pod
+    labels:
+      app: batch-task
+    spec:
+      containers:
+        - name: batch
+          image: busybox:latest # image whose only work is to run cmds over pods
+          command: ["sh", "-c", "echo hello dosto! && sleep 10"]
+          restartPolicy: Never # ask whether you need to restart the pod again after completing the work so no.
+# no special cmd just kubectl get pods to see the status as 'completed' and kubectl get logs <podname> to see the output of the cmd yo ran on the pod
+

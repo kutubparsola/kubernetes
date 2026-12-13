@@ -1,0 +1,43 @@
+kind: CronJob
+apiVersion: batch/v1
+metadata: #this block is for the job name
+    name: backup-job
+    namespace: nginx
+spec:
+    schedule: "*/2 * * * *" # runs every 2 min
+    jobTemplate:
+        spec:
+            template:
+                metadata:
+                    name: backup-minute-pod
+                    labels:
+                        app: min-backup
+                spec:
+                    containers:
+                        name: backup-cmd
+                        image: busybox
+                        commands: # you can also pass command like this once after > you no more need to pass -
+                            - sh
+                            - -c
+                            - >
+                                echo "starting the backup";
+                                mkdir -p /demo-data &&
+                                mkdir -p /backups &&
+                                cp -r /demo-data /backups &&
+                                echo "backup completed";
+
+                        volumeMounts: # this for montingthe volumes with dir
+                            - name: data-vol
+                              mountPath: /demo-data
+                            - name: backup-vol
+                              mountPath: /backups
+                        restartPolicy: OnFailure # restart only when job fails
+                        volumes: # defining the volumes
+                            - name: data-vol
+                              hostPath:
+                                  path: /demo-data
+                                  type: DirectoryOrCreate # tells to mount the dir with the volume if dir not found then this function create that dir in the container
+                            - name:
+                              hostPath:
+                                  path: /backups
+                                  type: DirectoryOrCreate
