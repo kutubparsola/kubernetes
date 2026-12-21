@@ -1,22 +1,20 @@
-kind: DeamonSet
+kind: DaemonSet
 apiVersion: apps/v1
 metadata:
     name: deamon-pod
     namespace: nginx
 spec:
-    #replicas: 2 no replicas as it is not its aim
     selector:
         matchLabels:
             app: nginx
     template:
         metadata:
+            # name: deamon-pod deamonset name it pods itself
             labels:
                 app: nginx
         spec:
-            conatiners:
-                - name: nginx
+            containers:
+                - name: nginx-con
                   image: nginx:latest
                   ports:
                       - containerPort: 80
-
-# deamonset just like rplicating the pods but it does not aim on the number instead t aim on maintaining the copy of the defined pod on each worker node ireespective whether you want it or not thats why here there is no need to sepcify the replicas

@@ -1,20 +1,23 @@
 #creating the nodes after installing the KIND cluster technology
 
-kind: cluster
+kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
-    - role: control-plane
-      image: kindest/node:v1.31.2
-    - role: worker
-      image: kindest/node:v1.31.2
-    - role: worker
-      image: kindest/node:v1.31.2
-    - role: worker
-      image: kindest/node:v1.31.2
-      conatinerPortMappings:
-      containerPort: 80
-      hostPort: 80
-      protocol: TCP
+  - role: control-plane
+    image: kindest/node:v1.31.2
+  - role: worker
+    image: kindest/node:v1.31.2
+  - role: worker
+    image: kindest/node:v1.31.2
+  - role: worker
+    image: kindest/node:v1.31.2
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        protocol: TCP
+      - containerPort: 443
+        hostPort: 443
+        protocol: TCP
 
 #this is for crating worker and master node over a server after installing the kind
 #you can see these nodes by the cmd 'kubectl get nodes'

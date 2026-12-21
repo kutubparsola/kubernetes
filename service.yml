@@ -1,0 +1,17 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: nginx-service
+  namespace: nginx
+spec:
+  type: ClusterIP
+  selector:
+    app: nginx
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+
+# this wont work directly over the browser as the cluster's nodes are node are not physical servers but docker containers. asyou remember in docker lectures you need to expose the docker container port in the docker compose file but here you dont need to write whole compose file but only a command i.e = kubectl port-forward service/<ser-name> --address=0.0.0.0 -n nginx 8080:80 (this binds the 8080 port of external world with the 80 port of internal world)
+
+# you also need to allow the inbound rule for ec2 instance too then cop paste the ip with the port number and boom you got your web page

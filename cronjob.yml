@@ -31,13 +31,13 @@ spec:
                               mountPath: /demo-data
                             - name: backup-vol
                               mountPath: /backups
-                        restartPolicy: OnFailure # restart only when job fails
-                        volumes: # defining the volumes
-                            - name: data-vol
-                              hostPath:
-                                  path: /demo-data
-                                  type: DirectoryOrCreate # tells to mount the dir with the volume if dir not found then this function create that dir in the container
-                            - name:
-                              hostPath:
-                                  path: /backups
-                                  type: DirectoryOrCreate
+                    restartPolicy: OnFailure # restart only when job fails
+                    volumes: # defining the volumes
+                        - name: data-vol
+                          hostPath:
+                              path: /demo-data
+                              type: DirectoryOrCreate # tells to mount the dir with the volume if dir not found then this function create that dir in the container
+                        - name:
+                          hostPath:
+                              path: /backups
+                              type: DirectoryOrCreate
