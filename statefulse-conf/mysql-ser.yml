@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: mysql-svc
+  namespace: mysql
+spec:
+  selector:
+    app: mysql-app
+  ports:
+    - name: mysql # here it also includes name
+      port: 3306
+      targetPort: 3306
+      protocol: TCP
+  clusterIP: None # remember its is not type but clusterip with small c
