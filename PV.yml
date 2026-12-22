@@ -5,10 +5,10 @@ metadata:
   namespace: nginx
 spec:
   capacity:
-    storage: 1Gi
-  AccessModes:
-    - ReadWriteOnce
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: local-storage
+    storage: 1Gi # Total size this volume offers (PVCs requesting <= 1Gi can match it).
+  accessModes:
+    - ReadWriteOnce # Can be mounted read-write by a single Node at a time 
+  persistentVolumeReclaimPolicy: Retain # Keep the PV and its data when the PVC is deleted (manual cleanup required).
+  storageClassName: local-storage # Only PVCs requesting this exact StorageClass (or empty if none) can bind.
   hostPath:
-    path: /mnt/data
+    path: /mnt/data # Local directory on the host node; data survives Pod restarts on that node, not multi-node moves.

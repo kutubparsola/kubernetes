@@ -19,11 +19,24 @@ spec:
           image: mysql:8.0
           ports:
             - containerPort: 3306
+          resources:
+            requests:
+              cpu: "500m" # remember the values here
+              memory: "128Mi"
+            limits:
+              cpu: "1"
+              memory: "256Mi"
           env: # defining env vars for mysql
             - name: MYSQL_ROOT_PASSWORD
-              value: root
+              valueFrom:
+                secretKeyRef: # defing the value from secret.yml
+                  name: mysql-secret
+                  key: MYSQL_ROOT_PASSWORD # name of the key we gave in the secrets.yml
             - name: MYSQL_DATABASE
-              value: devops
+              valueFrom: # value given from configmap
+                configMapKeyRef:
+                  name: mysql-config
+                  key: MYSQL_DATABASE # name of the key we gave in config.yml
           volumeMounts: # mounting the volume for mysql data
             - name: mydb-vol
               mountPath: /var/lib/mysql
