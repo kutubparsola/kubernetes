@@ -1,0 +1,20 @@
+# to taint the node pass the cmd kubectl taint node <node name> prod=true:NoSchedule
+# to remove it from tainted node just add - joined to the noSchedule eg: "kubectl taint node <node name> prod=true:NoSchedule-"
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    name: nginx
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+  tolerations: # this enables to schedule the pods even on the the tainted pods but remember to pass correct values
+    - key: "prod"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"

@@ -1,7 +1,7 @@
 kind: ConfigMap
 apiVersion: v1
-
 metadata:
-  name: myapp
+  name: mysql-config
+  namespace: mysql
 data:
-  key: value
+  MYSQL_DATABASE: devops
