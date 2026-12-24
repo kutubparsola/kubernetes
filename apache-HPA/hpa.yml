@@ -1,0 +1,21 @@
+kind: HorizontalPodAutoscaler
+apiVersion: autoscaling/v2
+metadata:
+  name: apache-hpa
+  namespace: apache
+spec:
+  scaleTargetRef: # specifying the target for HPA
+    kind: deployment
+    name: apache-dep
+    apiVersion: apps/v1
+
+  minReplicas: 1 # minimum and maximum replicas needed at time of load
+  maxReplicas: 5
+
+  metrics:
+    type: Resources # specifing the type of metrics
+    resources:
+      name: cpu
+      target:
+        type: utilization
+        averageUtilization: 5
