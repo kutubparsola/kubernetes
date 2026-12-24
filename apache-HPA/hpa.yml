@@ -5,7 +5,7 @@ metadata:
   namespace: apache
 spec:
   scaleTargetRef: # specifying the target for HPA
-    kind: deployment
+    kind: Deployment
     name: apache-dep
     apiVersion: apps/v1
 
@@ -13,9 +13,9 @@ spec:
   maxReplicas: 5
 
   metrics:
-    type: Resources # specifing the type of metrics
-    resources:
-      name: cpu
-      target:
-        type: utilization
-        averageUtilization: 5
+    - type: Resources # specifing the type of metrics
+      resources:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 5
