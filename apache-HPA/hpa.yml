@@ -13,8 +13,8 @@ spec:
   maxReplicas: 5
 
   metrics:
-    - type: Resources # specifing the type of metrics
-      resources:
+    - type: Resource # specifing the type of metrics
+      resource:
         name: cpu
         target:
           type: Utilization
