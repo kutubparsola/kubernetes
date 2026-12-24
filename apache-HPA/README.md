@@ -43,3 +43,17 @@ Bash
 Purpose: Replaces the running pod(s) one by one so they boot up with the two flags you added.
 
 Check it worked: kubectl -n kube-system rollout status deployment metrics-server finishes cleanly, then kubectl top nodes prints CPU and memory numbers after a minute.
+
+
+# now create a pod WITH
+
+kubectl run -i --tty load-generator --image=busybox -n apache /bin/sh
+
+and run this script then:- 
+
+while true; do wget -q -o- http://apache-svc.apache.svc.cluster.local;
+done;
+
+the above script will stress out the website till not stopped with ctrl+c 
+yoyu can then see the increasing replicas with cmd 
+# kubectl top pod -n apache
