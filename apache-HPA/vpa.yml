@@ -1,0 +1,12 @@
+kind: VerticalPodAutoscaler
+apiVersion: autoscaling.k8s.io/v1
+metadata:
+  name: apache-vpa
+  namespace: apache
+spec:
+  targetRef:
+    name: apache-dep
+    kind: Deployment
+    apiVersion: apps/v1
+  updatePolicy:
+    updateMode: "Auto" #auto refers to automatically deciding how much to update the pod and 2. inintial is to keeping the initial configs

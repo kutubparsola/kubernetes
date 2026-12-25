@@ -57,3 +57,8 @@ done;
 the above script will stress out the website till not stopped with ctrl+c 
 yoyu can then see the increasing replicas with cmd 
 # kubectl top pod -n apache
+
+## ####################################################### ################
+<h1>VPA</h1>
+
+1. visit the autoscaler repo on kubernetes => clone => go to doc and download the essentional for vpa
