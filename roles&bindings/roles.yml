@@ -1,7 +1,7 @@
 kind: Role
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
-  name: apache-user # creating a user named as "apache-user" on namespace level of namespace "apache"
+  name: apache-manager # creating a role named as "apache-manager" on namespace level of namespace "apache" now the user with this role can do below listed operations
   namespace: apache
 rules: # specify the rules for the user
   - apiGroups: ["", "batch", "apps", "rbac.authorization.k8s.io"] # specifying on which groups this user can work on(blank ""=v1)
