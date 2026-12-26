@@ -1,0 +1,5 @@
+kind: ServiceAccount
+apiVersion: v1
+metadata:
+  name: apache-user #creating user with whom we gonna bind our role with
+  namespace: apache
