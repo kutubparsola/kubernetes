@@ -4,9 +4,9 @@ metadata:
   name: apache-manager-rb
   namespace: apache
 subjects:
-  - kind: User
+  - kind: ServiceAccount
     name: apache-user
-    apiGroup: rbac.authorization.k8s.io
+    namespace: apache
 roleRef: # remember to correctly indent "roleRef"
   kind: Role
   name: apache-manager
